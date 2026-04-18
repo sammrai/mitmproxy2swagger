@@ -18,7 +18,7 @@ msgpack = "^1.0.7"
 black = "^24.10.0"
 isort = "^5.12.0"
 mypy = "^1.13.0"
-flake8 = "^7.1.1"
+flake8 = "^7.3.0"
 docformatter = {extras = ["tomli"], version = "^1.7.1"}
 pre-commit = "^4.0.1"
 pytest = "^8.3.3"
