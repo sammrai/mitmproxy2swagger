@@ -4,9 +4,19 @@ Fork of [alufers/mitmproxy2swagger](https://github.com/alufers/mitmproxy2swagger
 
 ## Install
 
+Via pip:
+
 ```bash
 pip install "git+https://github.com/sammrai/mitmproxy2swagger.git@feat/xml-response-support"
 ```
+
+Or as a Docker image (no local Python needed):
+
+```bash
+docker build -t m2s "https://github.com/sammrai/mitmproxy2swagger.git#feat/xml-response-support"
+```
+
+Then invoke via `docker run --rm -v "$PWD:/work" m2s ...` in place of the `mitmproxy2swagger` CLI.
 
 ## Usage
 
