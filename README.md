@@ -10,13 +10,13 @@ Via pip:
 pip install "git+https://github.com/sammrai/mitmproxy2swagger.git@feat/xml-response-support"
 ```
 
-Or as a Docker image (no local Python needed):
+Or as a Docker image (pre-built by CI, no local Python needed):
 
 ```bash
-docker build -t m2s "https://github.com/sammrai/mitmproxy2swagger.git#feat/xml-response-support"
+docker pull ghcr.io/sammrai/mitmproxy2swagger:xml
 ```
 
-Then invoke via `docker run --rm -v "$PWD:/work" m2s ...` in place of the `mitmproxy2swagger` CLI.
+Invoke via `docker run --rm -v "$PWD:/work" ghcr.io/sammrai/mitmproxy2swagger:xml ...` in place of the `mitmproxy2swagger` CLI.
 
 ## Usage
 
