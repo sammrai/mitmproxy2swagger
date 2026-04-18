@@ -13,6 +13,25 @@ from typing import Any, Optional, Sequence, Union
 import msgpack
 import ruamel.yaml
 from mitmproxy.exceptions import FlowReadException
+from xml.etree import ElementTree
+
+
+def xml_to_dict(element):
+    """Convert an XML element into a Python dict/list/str tree for schema inference."""
+    children = list(element)
+    if not children:
+        return (element.text or "").strip()
+    result: dict = {}
+    for child in children:
+        value = xml_to_dict(child)
+        tag = child.tag
+        if tag in result:
+            if not isinstance(result[tag], list):
+                result[tag] = [result[tag]]
+            result[tag].append(value)
+        else:
+            result[tag] = value
+    return result
 
 from mitmproxy2swagger import console_util, swagger_util
 from mitmproxy2swagger.har_capture_reader import HarCaptureReader, har_archive_heuristic
@@ -304,6 +323,15 @@ def main(override_args: Optional[Sequence[str]] = None):
                     try:
                         response_parsed = msgpack.loads(response_body)
                         response_content_type = "application/msgpack"
+                    except Exception:
+                        response_parsed = None
+
+                if response_parsed is None:
+                    # try parsing the response as XML
+                    try:
+                        root = ElementTree.fromstring(response_body)
+                        response_parsed = xml_to_dict(root)
+                        response_content_type = "application/xml"
                     except Exception:
                         response_parsed = None
 
